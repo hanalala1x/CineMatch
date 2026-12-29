@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favourites | CineMatch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">Cine<span>Match</span></h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore">Explore</a>
+            <a href="/recommendations">For You</a>
+            <a href="/watchlist">My Watchlist</a>
+            <a href="/favorites">Favourites</a>
+        </div>
+    </nav>
+
+    <section class="explore-header">
+        <p class="tagline">YOUR PERSONAL COLLECTION</p>
+        <h1>My Favourite Movies ♡</h1>
+        <p>All the movies you love, together in one place.</p>
+    </section>
+
+    <section class="movie-section">
+
+        <div class="movie-grid">
+
+            {% for movie in movies %}
+
+            <a href="{{ url_for('movie_details', title=movie.title) }}"
+               class="movie-card">
+
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.genre }}</p>
+                    <span>★ {{ movie.rating }}</span>
+                    <form action="{{ url_for('remove_favorite', title=movie.title) }}" method="POST">
+                        <button type="submit" class="favorite-btn">
+                            Remove from Favourites
+                        </button>
+                    </form>
+                </div>
+
+            </a>
+
+            {% else %}
+
+            <p class="empty-message">
+                No favourites yet. Explore movies and add your favourites!
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recommendations | CineMatch</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">Cine<span>Match</span></h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore">Explore</a>
+            <a href="/recommendations">For You</a>
+            <a href="/watchlist">My Watchlist</a>
+            <a href="/favorites">Favourites</a>
+        </div>
+    </nav>
+
+    <section class="explore-header">
+        <p class="tagline">PICK YOUR MOOD</p>
+        <h1>Find Your Perfect Match</h1>
+        <p>Discover movies picked just for you.</p>
+    </section>
+
+    <section class="recommendation-section">
+
+        <form action="/recommendations" method="POST" class="recommendation-form">
+
+            <select name="genre" required>
+                <option value="">Choose a genre</option>
+                <option value="Action" {% if selected_genre == "Action" %}selected{% endif %}>Action</option>
+                <option value="Romance" {% if selected_genre == "Romance" %}selected{% endif %}>Romance</option>
+                <option value="Comedy" {% if selected_genre == "Comedy" %}selected{% endif %}>Comedy</option>
+                <option value="Horror" {% if selected_genre == "Horror" %}selected{% endif %}>Horror</option>
+                <option value="Thriller" {% if selected_genre == "Thriller" %}selected{% endif %}>Thriller</option>
+                <option value="Sci-Fi" {% if selected_genre == "Sci-Fi" %}selected{% endif %}>Sci-Fi</option>
+            </select>
+
+            <button type="submit">Find Movies</button>
+
+        </form>
+
+    </section>
+
+    <section class="movie-section">
+
+        <h2>{{ recommendation_title }}</h2>
+
+        <div class="movie-grid">
+
+            {% for movie in movies %}
+
+            <a href="{{ url_for('movie_details', title=movie.title) }}" class="movie-card">
+
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.genre }}</p>
+                    <span>★ {{ movie.rating }}</span>
+                </div>
+
+            </a>
+
+            {% else %}
+
+            <p class="empty-message">No recommendations available right now.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

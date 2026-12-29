@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMatch | Discover Movies</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h1 class="logo">Cine<span>Match</span></h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore">Explore</a>
+            <a href="/recommendations">For You</a>
+            <a href="/watchlist">Watchlist</a>
+            <a href="/favorites">Favourites</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <p class="tagline">YOUR NEXT MOVIE OBSESSION STARTS HERE</p>
+
+            <h1>
+                Movies Worth<br>
+                <span>Staying In For.</span>
+            </h1>
+
+            <p class="description">
+                From unforgettable stories to hidden gems,
+                discover something you'll love watching.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/explore" class="explore-btn">Explore Movies →</a>
+                <a href="/recommendations" class="secondary-btn">Find My Movie</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Genres -->
+    <section class="genres">
+
+        <div class="section-heading">
+            <div>
+                <p class="tagline">FIND YOUR VIBE</p>
+                <h2>Explore Genres</h2>
+            </div>
+        </div>
+
+        <div class="genre-container">
+            <a href="/explore?genre=Romance" class="genre-card">♡ Romance</a>
+            <a href="/explore?genre=Comedy" class="genre-card">☻ Comedy</a>
+            <a href="/explore?genre=Horror" class="genre-card">☠ Horror</a>
+            <a href="/explore?genre=Thriller" class="genre-card">◈ Thriller</a>
+            <a href="/explore?genre=Action" class="genre-card">✦ Action</a>
+            <a href="/explore?genre=Sci-Fi" class="genre-card">✧ Sci-Fi</a>
+        </div>
+
+    </section>
+
+    <!-- Trending Movies -->
+    <section class="trending-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="tagline">EVERYONE IS WATCHING</p>
+                <h2>Trending Now</h2>
+            </div>
+
+            <a href="/explore" class="view-all">Explore All →</a>
+        </div>
+
+        <div class="trending-list">
+
+            {% for movie in movies %}
+
+            <a href="{{ url_for('movie_details', title=movie.title) }}"
+               class="trending-card">
+
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+
+                <h3>{{ movie.title }}</h3>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Featured Movies -->
+    <section class="featured-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="tagline">PICKED FOR MOVIE LOVERS</p>
+                <h2>Featured Collection</h2>
+            </div>
+
+            <a href="/explore" class="view-all">View All →</a>
+        </div>
+
+        <div class="movie-grid">
+
+            {% for movie in featured_movies %}
+
+            <a href="{{ url_for('movie_details', title=movie.title) }}"
+               class="movie-card">
+
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.genre }}</p>
+                    <span>★ {{ movie.rating }}/10</span>
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="about-section">
+
+        <p class="tagline">MORE THAN JUST MOVIES</p>
+
+        <h2>Welcome to CineMatch.</h2>
+
+        <p>
+            Your personal movie discovery destination.
+            Explore different genres, find recommendations,
+            rate your favourite movies and build your own
+            watchlist. Your next favourite story is waiting.
+        </p>
+
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section">
+
+        <p class="tagline">LET'S TALK MOVIES</p>
+
+        <h2>Have a Movie Suggestion?</h2>
+
+        <p>We'd love to hear what you think should be on CineMatch.</p>
+
+        <a href="mailto:cinematch@example.com" class="contact-btn">
+            Contact Us →
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <h2 class="logo">Cine<span>Match</span></h2>
+
+        <p>Your next favourite movie is just one click away.</p>
+
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/explore">Explore</a>
+            <a href="/recommendations">Recommendations</a>
+            <a href="/watchlist">Watchlist</a>
+            <a href="/favorites">Favourites</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 CineMatch. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
